@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Todo App{% endblock %}</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #1e293b;
+            color: white;
+            padding: 20px;
+        }
+
+        .sidebar h2 {
+            margin-top: 0;
+        }
+
+        .sidebar h3 {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #cbd5e1;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #e2e8f0;
+            margin: 8px 0;
+            padding: 6px;
+            border-radius: 4px;
+        }
+
+        .sidebar a:hover {
+            background-color: #334155;
+        }
+
+        .content {
+            flex: 1;
+            padding: 30px;
+        }
+
+        button {
+            padding: 8px 15px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+                /* ---------- TASK PAGE ---------- */
+
+        .task-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* ---------- ADD TASK BOX ---------- */
+
+        .add-task-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+            max-width: 420px;
+            margin-bottom: 30px;
+        }
+
+        .add-task-box h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .add-task-box input,
+        .add-task-box textarea,
+        .add-task-box select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .add-task-box textarea {
+            resize: none;
+            height: 80px;
+        }
+
+        .add-task-box button {
+            width: 100%;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .add-task-box button:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* ---------- TASK LIST ---------- */
+
+        .task-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .task-item {
+            background: white;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            box-shadow: 0px 2px 6px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .task-info {
+            max-width: 80%;
+        }
+
+        .task-info strong {
+            font-size: 16px;
+        }
+
+        .task-info small {
+            color: #666;
+        }
+
+        .complete-btn {
+            background-color: #22c55e;
+            border: none;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .complete-btn:hover {
+            background-color: #16a34a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>Menu</h2>
+
+        <h3>Tasks</h3>
+        <a href="{% url 'today' %}?add=true">Add Task</a>
+        <a href="{% url 'today' %}">Today</a>
+        <a href="{% url 'upcoming' %}">Upcoming</a>
+        <a href="{% url 'scheduled' %}">Scheduled</a>
+        <a href="{% url 'completed' %}">Completed</a>
+        
+
+        <h3>Lists</h3>
+        {% for l in lists %}
+            <a href="{% url 'tasks_by_list' l.id %}">{{ l.name }}</a>
+        {% empty %}
+            <p>No lists</p>
+        {% endfor %}
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+{% extends "list/base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+
+<h2 class="task-title">{{ title }}</h2>
+
+{% if show_form %}
+    <form method="POST" style="max-width: 400px;">
+        {% csrf_token %}
+
+        <input type="text" name="title" placeholder="Task title" required>
+
+        <textarea name="description" placeholder="Description"></textarea>
+
+        <input type="date" name="due_date">
+
+        <select name="task_list">
+            <option value="">No List</option>
+            {% for l in lists %}
+                <option value="{{ l.id }}">{{ l.name }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Add Task</button>
+    </form>
+
+    <hr>
+{% endif %}
+
+<ul class="task-list">
+    {% for task in tasks %}
+        <li class="task-item">
+            <div class="task-info">
+                <strong>{{ task.title }}</strong><br>
+                {{ task.description }}<br>
+                <small>Due: {{ task.due_date }}</small>
+            </div>
+
+            {% if not task.completed %}
+            <form method="POST" action="{% url 'complete_task' task.id %}">
+                {% csrf_token %}
+                <button type="submit">✔</button>
+            </form>
+{% endif %}
+        </li>
+    {% empty %}
+        <li>No tasks found</li>
+    {% endfor %}
+</ul>
+{% endblock %}
